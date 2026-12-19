@@ -1,0 +1,1351 @@
+[
+  {
+    "id": "o001",
+    "merchant_id": "m01",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1900
+  },
+  {
+    "id": "o002",
+    "merchant_id": "m01",
+    "title": "30% off Weekday Lunch",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "all",
+    "valid_days": [
+      "Wed",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1300
+  },
+  {
+    "id": "o003",
+    "merchant_id": "m01",
+    "title": "Buy 1 Get 1 Zinger Burger",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sun"
+    ],
+    "min_bill": 1300
+  },
+  {
+    "id": "o004",
+    "merchant_id": "m02",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "min_bill": 3700
+  },
+  {
+    "id": "o005",
+    "merchant_id": "m02",
+    "title": "20% off Family Karahi Platter",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1700
+  },
+  {
+    "id": "o006",
+    "merchant_id": "m02",
+    "title": "15% off Dinner Buffet",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Tue",
+      "Wed",
+      "Thu",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3700
+  },
+  {
+    "id": "o007",
+    "merchant_id": "m03",
+    "title": "30% off Weekday Lunch",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "min_bill": 3200
+  },
+  {
+    "id": "o008",
+    "merchant_id": "m03",
+    "title": "Free Mint Margarita with Main Course",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Tue",
+      "Wed",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2500
+  },
+  {
+    "id": "o009",
+    "merchant_id": "m03",
+    "title": "20% off Family Karahi Platter",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1600
+  },
+  {
+    "id": "o010",
+    "merchant_id": "m04",
+    "title": "Free Mint Margarita with Main Course",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Fri",
+      "Sat"
+    ],
+    "min_bill": 3000
+  },
+  {
+    "id": "o011",
+    "merchant_id": "m04",
+    "title": "15% off Dinner Buffet",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2700
+  },
+  {
+    "id": "o012",
+    "merchant_id": "m04",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Tue",
+      "Wed",
+      "Thu",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2000
+  },
+  {
+    "id": "o013",
+    "merchant_id": "m05",
+    "title": "Buy 1 Get 1 Zinger Burger",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1600
+  },
+  {
+    "id": "o014",
+    "merchant_id": "m05",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2600
+  },
+  {
+    "id": "o015",
+    "merchant_id": "m06",
+    "title": "30% off Weekday Lunch",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "min_bill": 3100
+  },
+  {
+    "id": "o016",
+    "merchant_id": "m06",
+    "title": "Free Mint Margarita with Main Course",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3600
+  },
+  {
+    "id": "o017",
+    "merchant_id": "m06",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Fri",
+      "Sat"
+    ],
+    "min_bill": 3400
+  },
+  {
+    "id": "o018",
+    "merchant_id": "m07",
+    "title": "30% off Weekday Lunch",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2600
+  },
+  {
+    "id": "o019",
+    "merchant_id": "m07",
+    "title": "Free Mint Margarita with Main Course",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3200
+  },
+  {
+    "id": "o020",
+    "merchant_id": "m08",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Sat"
+    ],
+    "min_bill": 1100
+  },
+  {
+    "id": "o021",
+    "merchant_id": "m08",
+    "title": "15% off Dinner Buffet",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1300
+  },
+  {
+    "id": "o022",
+    "merchant_id": "m09",
+    "title": "30% off Weekday Lunch",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Thu",
+      "Sun"
+    ],
+    "min_bill": 1400
+  },
+  {
+    "id": "o023",
+    "merchant_id": "m09",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1100
+  },
+  {
+    "id": "o024",
+    "merchant_id": "m09",
+    "title": "15% off Dinner Buffet",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1900
+  },
+  {
+    "id": "o025",
+    "merchant_id": "m10",
+    "title": "Buy 1 Get 1 Chicken Tikka Wrap",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Tue",
+      "Thu",
+      "Fri"
+    ],
+    "min_bill": 2800
+  },
+  {
+    "id": "o026",
+    "merchant_id": "m10",
+    "title": "20% off Family Karahi Platter",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Fri",
+      "Sun"
+    ],
+    "min_bill": 3100
+  },
+  {
+    "id": "o027",
+    "merchant_id": "m11",
+    "title": "Buy 1 Get 1 Iced Latte",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o028",
+    "merchant_id": "m11",
+    "title": "Free Croissant with Specialty Coffee",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Wed",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o029",
+    "merchant_id": "m12",
+    "title": "25% off Evening Chai & Snacks",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1200
+  },
+  {
+    "id": "o030",
+    "merchant_id": "m12",
+    "title": "Free Croissant with Specialty Coffee",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 900
+  },
+  {
+    "id": "o031",
+    "merchant_id": "m12",
+    "title": "Buy 1 Get 1 Iced Latte",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Wed",
+      "Thu",
+      "Sun"
+    ],
+    "min_bill": 1100
+  },
+  {
+    "id": "o032",
+    "merchant_id": "m13",
+    "title": "20% off Breakfast Combo",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Sat"
+    ],
+    "min_bill": 1100
+  },
+  {
+    "id": "o033",
+    "merchant_id": "m13",
+    "title": "25% off Evening Chai & Snacks",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1200
+  },
+  {
+    "id": "o034",
+    "merchant_id": "m13",
+    "title": "Buy 1 Get 1 Iced Latte",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1100
+  },
+  {
+    "id": "o035",
+    "merchant_id": "m14",
+    "title": "Buy 1 Get 1 Iced Latte",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o036",
+    "merchant_id": "m14",
+    "title": "Buy 1 Get 1 Cappuccino",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o037",
+    "merchant_id": "m14",
+    "title": "Free Croissant with Specialty Coffee",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 700
+  },
+  {
+    "id": "o038",
+    "merchant_id": "m15",
+    "title": "Buy 1 Get 1 Iced Latte",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Tue",
+      "Thu",
+      "Fri",
+      "Sun"
+    ],
+    "min_bill": 700
+  },
+  {
+    "id": "o039",
+    "merchant_id": "m15",
+    "title": "Free Croissant with Specialty Coffee",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Wed",
+      "Sat"
+    ],
+    "min_bill": 600
+  },
+  {
+    "id": "o040",
+    "merchant_id": "m15",
+    "title": "20% off Breakfast Combo",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Sat"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o041",
+    "merchant_id": "m16",
+    "title": "25% off Evening Chai & Snacks",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o042",
+    "merchant_id": "m16",
+    "title": "20% off Breakfast Combo",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Sat"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o043",
+    "merchant_id": "m16",
+    "title": "Free Croissant with Specialty Coffee",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sun"
+    ],
+    "min_bill": 500
+  },
+  {
+    "id": "o044",
+    "merchant_id": "m17",
+    "title": "25% off Hydra Facial",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3500
+  },
+  {
+    "id": "o045",
+    "merchant_id": "m17",
+    "title": "30% off Hair Styling",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 4100
+  },
+  {
+    "id": "o046",
+    "merchant_id": "m18",
+    "title": "30% off Hair Styling",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3700
+  },
+  {
+    "id": "o047",
+    "merchant_id": "m18",
+    "title": "20% off Grooming Package",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 7400
+  },
+  {
+    "id": "o048",
+    "merchant_id": "m18",
+    "title": "Buy 1 Get 1 Manicure & Pedicure",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Thu",
+      "Sat"
+    ],
+    "min_bill": 8000
+  },
+  {
+    "id": "o049",
+    "merchant_id": "m19",
+    "title": "Free Blow Dry with Hair Color",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2200
+  },
+  {
+    "id": "o050",
+    "merchant_id": "m19",
+    "title": "Buy 1 Get 1 Manicure & Pedicure",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1500
+  },
+  {
+    "id": "o051",
+    "merchant_id": "m20",
+    "title": "30% off Hair Styling",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 4000
+  },
+  {
+    "id": "o052",
+    "merchant_id": "m20",
+    "title": "25% off Hydra Facial",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2600
+  },
+  {
+    "id": "o053",
+    "merchant_id": "m20",
+    "title": "20% off Grooming Package",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3600
+  },
+  {
+    "id": "o054",
+    "merchant_id": "m21",
+    "title": "25% off Hydra Facial",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1500
+  },
+  {
+    "id": "o055",
+    "merchant_id": "m21",
+    "title": "Buy 1 Get 1 Manicure & Pedicure",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 4500
+  },
+  {
+    "id": "o056",
+    "merchant_id": "m21",
+    "title": "20% off Grooming Package",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "min_bill": 3700
+  },
+  {
+    "id": "o057",
+    "merchant_id": "m22",
+    "title": "20% off Grooming Package",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "all",
+    "valid_days": [
+      "Tue",
+      "Wed",
+      "Thu",
+      "Sat"
+    ],
+    "min_bill": 6200
+  },
+  {
+    "id": "o058",
+    "merchant_id": "m22",
+    "title": "30% off Hair Styling",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Sat"
+    ],
+    "min_bill": 4300
+  },
+  {
+    "id": "o059",
+    "merchant_id": "m23",
+    "title": "Buy 1 Get 1 Basic Tee",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2500
+  },
+  {
+    "id": "o060",
+    "merchant_id": "m23",
+    "title": "15% off New Arrivals",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2400
+  },
+  {
+    "id": "o061",
+    "merchant_id": "m23",
+    "title": "25% off Unstitched Collection",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2400
+  },
+  {
+    "id": "o062",
+    "merchant_id": "m24",
+    "title": "Buy 1 Get 1 Basic Tee",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Wed",
+      "Thu",
+      "Sat"
+    ],
+    "min_bill": 2500
+  },
+  {
+    "id": "o063",
+    "merchant_id": "m24",
+    "title": "15% off New Arrivals",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 1500
+  },
+  {
+    "id": "o064",
+    "merchant_id": "m24",
+    "title": "Free Tote Bag on Purchase",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 7400
+  },
+  {
+    "id": "o065",
+    "merchant_id": "m25",
+    "title": "Free Tote Bag on Purchase",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Thu",
+      "Sun"
+    ],
+    "min_bill": 3800
+  },
+  {
+    "id": "o066",
+    "merchant_id": "m25",
+    "title": "20% off Pret Wear",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 6500
+  },
+  {
+    "id": "o067",
+    "merchant_id": "m25",
+    "title": "15% off New Arrivals",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2200
+  },
+  {
+    "id": "o068",
+    "merchant_id": "m26",
+    "title": "20% off Pret Wear",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 5700
+  },
+  {
+    "id": "o069",
+    "merchant_id": "m26",
+    "title": "25% off Unstitched Collection",
+    "type": "percent_off",
+    "value": 25,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2100
+  },
+  {
+    "id": "o070",
+    "merchant_id": "m26",
+    "title": "15% off New Arrivals",
+    "type": "percent_off",
+    "value": 15,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 5800
+  },
+  {
+    "id": "o071",
+    "merchant_id": "m27",
+    "title": "20% off Group Fitness Classes",
+    "type": "percent_off",
+    "value": 20,
+    "membership_tier": "classic",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3600
+  },
+  {
+    "id": "o072",
+    "merchant_id": "m27",
+    "title": "Buy 1 Get 1 Day Pass",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3300
+  },
+  {
+    "id": "o073",
+    "merchant_id": "m27",
+    "title": "30% off Monthly Membership",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2500
+  },
+  {
+    "id": "o074",
+    "merchant_id": "m28",
+    "title": "Free Protein Shake after Workout",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3400
+  },
+  {
+    "id": "o075",
+    "merchant_id": "m28",
+    "title": "Buy 1 Get 1 Day Pass",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2900
+  },
+  {
+    "id": "o076",
+    "merchant_id": "m29",
+    "title": "Free Protein Shake after Workout",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "platinum",
+    "valid_days": [
+      "Tue",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3800
+  },
+  {
+    "id": "o077",
+    "merchant_id": "m29",
+    "title": "Buy 1 Get 1 Day Pass",
+    "type": "bogo",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 3400
+  },
+  {
+    "id": "o078",
+    "merchant_id": "m29",
+    "title": "Free Personal Training Session",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2700
+  },
+  {
+    "id": "o079",
+    "merchant_id": "m30",
+    "title": "Free Protein Shake after Workout",
+    "type": "free_item",
+    "value": 1,
+    "membership_tier": "all",
+    "valid_days": [
+      "Tue",
+      "Thu",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2300
+  },
+  {
+    "id": "o080",
+    "merchant_id": "m30",
+    "title": "30% off Monthly Membership",
+    "type": "percent_off",
+    "value": 30,
+    "membership_tier": "gold",
+    "valid_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "min_bill": 2600
+  }
+]

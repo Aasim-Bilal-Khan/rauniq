@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rauniq — AI Growth Agent for Merchants</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafb;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #526071;
+      --accent: #0f766e;
+      --accent-dark: #0b5953;
+      --accent-soft: #e6f4f2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 22px rgba(15, 23, 42, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    button, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .merchant-select {
+      min-width: 260px;
+      max-width: 360px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-decoration: underline;
+    }
+
+    .reset-link:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+      text-decoration: none;
+    }
+
+    /* 3-Column Desktop Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 320px;
+      gap: 16px;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 20px 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Left Rail */
+    .left-rail {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .rail-section h2 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .merchant-badge {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #b8ded9;
+    }
+
+    .merchant-badge strong {
+      display: block;
+      font-size: 14px;
+      color: var(--accent-dark);
+    }
+
+    .merchant-badge span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: capitalize;
+    }
+
+    .guard-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .guard-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .guard-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .quick-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .quick-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Main Column */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .opp-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .opp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .opp-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opp-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .opp-icon.type-partner { background: var(--accent-soft); color: var(--accent); }
+    .opp-icon.type-win_back { background: #e0f2fe; color: #0369a1; }
+    .opp-icon.type-tier_upsell { background: #f3e8ff; color: #7e22ce; }
+    .opp-icon.type-new_customers { background: var(--success-soft); color: var(--success); }
+
+    .opp-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .opp-type {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .opp-headline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .opp-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .opp-gain {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+
+    /* Chat Panel */
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 208px);
+      min-height: 500px;
+      overflow: hidden;
+    }
+
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+      gap: 8px;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.agent {
+      align-self: flex-start;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 94%;
+    }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .msg-row.user .bubble {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-row.agent .bubble {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      max-width: 720px;
+    }
+
+    .bubble p { margin: 0 0 6px; }
+    .bubble p:last-child { margin-bottom: 0; }
+    .bubble ul { margin: 4px 0 6px 18px; padding: 0; }
+    .bubble li { margin: 2px 0; }
+
+    .typing {
+      display: inline-flex;
+      gap: 5px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.4;
+      animation: pulse 1.1s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.18s; }
+    .typing span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes pulse {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.35; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Inline Cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .data-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-teal { background: var(--accent-soft); color: var(--accent-dark); }
+    .badge-amber { background: var(--amber-soft); color: #92400e; }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .kpi-delta {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .delta-up { color: var(--success); }
+    .delta-down { color: var(--danger); }
+
+    /* Segment & Tier bar */
+    .big-stat {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      line-height: 1;
+    }
+
+    .tier-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+      margin: 10px 0 6px;
+    }
+
+    .tier-seg-classic { background: #94a3b8; }
+    .tier-seg-gold { background: var(--amber); }
+    .tier-seg-platinum { background: var(--accent); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .segments-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .partner-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-alt);
+    }
+
+    .partner-idea {
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Forecast */
+    .forecast-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .forecast-table th, .forecast-table td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .forecast-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .forecast-table tr.expected-row {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-top: 10px;
+    }
+
+    details ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Draft Phone Notification Mockups */
+    .draft-phones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .phone-mock {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .phone-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .notif-bubble {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--text);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+    }
+
+    .draft-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .campaign-confirm {
+      border-left: 4px solid var(--success);
+      background: #f0fdf4;
+    }
+
+    /* Suggestion Chips & Composer */
+    .composer-wrap {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px 14px;
+      background: var(--surface);
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .suggest-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .suggest-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .chat-input {
+      flex: 1;
+      resize: none;
+      min-height: 42px;
+      max-height: 120px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .chat-input:focus {
+      background: #fff;
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .inline-error {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      padding: 16px;
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cmp-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cmp-card.invite {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .cmp-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cmp-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .funnel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .empty-state {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 18px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) 300px;
+      }
+      .left-rail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      .opp-strip, .kpi-grid, .segments-grid, .partner-grid, .draft-phones {
+        grid-template-columns: 1fr;
+      }
+      .chat-panel {
+        height: 62vh;
+        min-height: 440px;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .merchant-select {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">R</div>
+      <div class="brand-text">
+        <h1>Rauniq</h1>
+        <p>Growth agent for merchants</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <select id="merchantSelect" class="merchant-select" aria-label="Select merchant"></select>
+      <button id="resetBtn" class="reset-link" type="button">Reset demo</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Rail (Desktop) -->
+    <aside class="panel left-rail" aria-label="Merchant overview and guardrails">
+      <div class="rail-section">
+        <h2>Active Merchant</h2>
+        <div id="merchantBadge" class="merchant-badge">
+          <strong>Loading...</strong>
+          <span>Please wait</span>
+        </div>
+      </div>
+
+      <div class="rail-section">
+        <h2>Quick Insights</h2>
+        <button class="quick-btn" type="button" data-prompt="Show my stats for the last 30 days">Last 30 days stats</button>
+        <button class="quick-btn" type="button" data-prompt="Break down my customer segments">Customer segments</button>
+        <button class="quick-btn" type="button" data-prompt="How do I compare to my area?">Compare to my area</button>
+        <button class="quick-btn" type="button" data-prompt="Find a partner for a joint offer">Find a collab partner</button>
+      </div>
+
+      <div class="rail-section">
+        <h2>Built-in Guardrails</h2>
+        <ul class="guard-list">
+          <li><span class="guard-dot"></span><span>No campaign launches until you type <strong>approve</strong>.</span></li>
+          <li><span class="guard-dot"></span><span>Discounts capped at <strong>50% off</strong> max.</span></li>
+          <li><span class="guard-dot"></span><span>Zero customer names or IDs ever exposed.</span></li>
+          <li><span class="guard-dot"></span><span>Counts below 5 masked for k-anonymity.</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Center Main Column -->
+    <section class="main-col" aria-label="Opportunities and chat">
+      <div id="oppError" class="inline-error" hidden></div>
+      <div id="oppStrip" class="opp-strip" aria-live="polite"></div>
+
+      <div class="panel chat-panel">
+        <div id="chatScroll" class="chat-scroll" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <div class="suggestions" id="suggestionChips">
+            <button class="suggest-chip" type="button" data-prompt="Fill my slow hours">Fill my slow hours</button>
+            <button class="suggest-chip" type="button" data-prompt="Bring back lost regulars">Bring back lost regulars</button>
+            <button class="suggest-chip" type="button" data-prompt="Find a partner for a joint offer">Find a partner for a joint offer</button>
+            <button class="suggest-chip" type="button" data-prompt="Who should I target this week?">Who should I target this week?</button>
+            <button class="suggest-chip" type="button" data-prompt="How do I compare to my area?">How do I compare to my area?</button>
+          </div>
+          <div class="input-row">
+            <textarea
+              id="chatInput"
+              class="chat-input"
+              rows="1"
+              placeholder="Ask Rauniq about your customers, slow slots, or type 'approve'..."
+              aria-label="Message Rauniq"
+            ></textarea>
+            <button id="sendBtn" class="btn btn-primary" type="button">Send</button>
+          </div>
+          <div id="chatError" class="inline-error" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar -->
+    <aside class="panel sidebar" aria-label="Campaigns sidebar">
+      <h2>
+        <span>Campaigns</span>
+        <span id="campaignCount" class="badge badge-gray">0</span>
+      </h2>
+      <div id="campaignError" class="inline-error" hidden></div>
+      <div id="invitesList"></div>
+      <div id="campaignsList"></div>
+    </aside>
+  </main>
+
+  <script>
+    (() => {
+      const state = {
+        merchants: [],
+        merchantId: null,
+        sessionId: newSessionId(),
+        busy: false,
+        chatAbort: null,
+      };
+
+      const el = {
+        merchantSelect: document.getElementById("merchantSelect"),
+        merchantBadge: document.getElementById("merchantBadge"),
+        resetBtn: document.getElementById("resetBtn"),
+        oppStrip: document.getElementById("oppStrip"),
+        oppError: document.getElementById("oppError"),
+        chatScroll: document.getElementById("chatScroll"),
+        chatInput: document.getElementById("chatInput"),
+        sendBtn: document.getElementById("sendBtn"),
+        chatError: document.getElementById("chatError"),
+        campaignCount: document.getElementById("campaignCount"),
+        campaignError: document.getElementById("campaignError"),
+        invitesList: document.getElementById("invitesList"),
+        campaignsList: document.getElementById("campaignsList"),
+      };
+
+      function newSessionId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return "sess_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatPkr(value) {
+        const num = Number(value);
+        if (Number.isNaN(num)) return escapeHtml(value);
+        const sign = num < 0 ? "-" : "";
+        return `${sign}PKR ${Math.abs(Math.round(num)).toLocaleString("en-US")}`;
+      }
+
+      function formatOfferBadge(offer) {
+        if (!offer) return "";
+        if (offer.type === "percent_off") return `${offer.value}% OFF`;
+        if (offer.type === "bogo") return "BUY 1 GET 1";
+        if (offer.type === "free_item") return "FREE ITEM";
+        return String(offer.type || "").toUpperCase();
+      }
+
+      function renderMarkdown(text) {
+        const lines = escapeHtml(text).split(/\r?\n/);
+        let html = "";
+        let inList = false;
+        const inline = (s) => s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (/^[-*•]\s+/.test(line)) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += `<li>${inline(line.replace(/^[-*•]\s+/, ""))}</li>`;
+          } else {
+            if (inList) { html += "</ul>"; inList = false; }
+            if (line) html += `<p>${inline(line)}</p>`;
+          }
+        }
+        if (inList) html += "</ul>";
+        return html || `<p>${escapeHtml(text)}</p>`;
+      }
+
+      function showError(target, msg) {
+        if (!msg) {
+          target.hidden = true;
+          target.textContent = "";
+          return;
+        }
+        target.textContent = msg;
+        target.hidden = false;
+      }
+
+      function oppIcon(type) {
+        const map = {
+          slow_slot: "⏱",
+          win_back: "↩",
+          partner: "🤝",
+          new_customers: "★",
+          tier_upsell: "▲",
+        };
+        return map[type] || "◆";
+      }
+
+      function oppLabel(type) {
+        return String(type || "opportunity").replace(/_/g, " ");
+      }
+
+      function goalPrompt(opp) {
+        const goal = opp.suggested_goal;
+        if (goal === "fill_slow_slot") return "Help me fill my slowest time slot";
+        if (goal === "win_back") return "Bring back my lost regulars";
+        if (goal === "partner") return "Find a partner for a joint offer";
+        if (goal === "new_customers") return "Help me reach untapped nearby customers";
+        if (goal === "upsell") return "Create an upsell offer for my high-spending regulars";
+        return `Help me act on: ${opp.headline}`;
+      }
+
+      function renderTierBar(breakdown) {
+        const num = (v) => (typeof v === "number" ? v : 2);
+        const c = num(breakdown?.classic);
+        const g = num(breakdown?.gold);
+        const p = num(breakdown?.platinum);
+        const total = Math.max(1, c + g + p);
+        return `
+          <div class="tier-bar" title="Classic / Gold / Platinum">
+            <div class="tier-seg-classic" style="width:${(c / total) * 100}%"></div>
+            <div class="tier-seg-gold" style="width:${(g / total) * 100}%"></div>
+            <div class="tier-seg-platinum" style="width:${(p / total) * 100}%"></div>
+          </div>
+          <div style="display:flex;gap:10px;font-size:11px;color:var(--muted);flex-wrap:wrap">
+            <span>Classic: <strong>${escapeHtml(breakdown?.classic ?? 0)}</strong></span>
+            <span>Gold: <strong>${escapeHtml(breakdown?.gold ?? 0)}</strong></span>
+            <span>Platinum: <strong>${escapeHtml(breakdown?.platinum ?? 0)}</strong></span>
+          </div>
+        `;
+      }
+
+      function renderWeekdaySvg(byWeekday, slowestDay) {
+        const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const vals = days.map((d) => {
+          const v = byWeekday?.[d];
+          return { day: d, label: typeof v === "number" ? String(v) : "<5", num: typeof v === "number" ? v : 2 };
+        });
+        const maxVal = Math.max(1, ...vals.map((v) => v.num));
+        const width = 420;
+        const height = 115;
+        const chartH = 74;
+        const barW = 36;
+        const gap = 22;
+        const startX = 18;
+
+        const bars = vals.map((item, idx) => {
+          const x = startX + idx * (barW + gap);
+          const h = Math.max(6, Math.round((item.num / maxVal) * chartH));
+          const y = 18 + (chartH - h);
+          const isSlow = item.day === slowestDay;
+          const fill = isSlow ? "#d97706" : "#0f766e";
+          return `
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="${fill}" opacity="${isSlow ? 1 : 0.85}" />
+            <text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${isSlow ? "#92400e" : "#334155"}">${escapeHtml(item.label)}</text>
+            <text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle" font-size="11" font-weight="${isSlow ? "700" : "500"}" fill="${isSlow ? "#92400e" : "#526071"}">${item.day}</text>
+          `;
+        }).join("");
+
+        return `
+          <svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="Redemptions by weekday chart" style="display:block;max-width:460px;">
+            ${bars}
+          </svg>
+        `;
+      }
+
+      function renderCard(card) {
+        const { type, data } = card;
+        if (!data) return "";
+
+        if (type === "stats") {
+          const rd = data.change_vs_previous_period?.redemptions_pct ?? 0;
+          const rv = data.change_vs_previous_period?.revenue_pct ?? 0;
+          const deltaHtml = (pct) => {
+            const up = pct >= 0;
+            return `<div class="kpi-delta ${up ? "delta-up" : "delta-down"}">${up ? "▲" : "▼"} ${Math.abs(pct).toFixed(1)}% vs prev</div>`;
+          };
+          return `
+            <div class="data-card">
+              <div class="card-header">
+                <h3 class="card-title">Performance (${escapeHtml(data.period_days)} days)</h3>
+                <span class="badge badge-amber">Slowest: ${escapeHtml(data.slowest?.day)} ${escapeHtml(data.slowest?.hour)}:00</span>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi">
+                  <div class="kpi-label">Redemptions</div>
+                  <div class="kpi-val">${escapeHtml(data.redemptions)}</div>
+                  ${deltaHtml(rd)}
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">Revenue</div>
+                  <div class="kpi-val">${formatPkr(data.revenue_pkr)}</div>
+                  ${deltaHtml(rv)}
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">Avg Bill</div>
+                  <div class="kpi-val">${formatPkr(data.avg_bill_pkr)}</div>
+                  <div class="kpi-delta" style="color:var(--muted)">Saved: ${formatPkr(data.total_saved_pkr)}</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">Repeat Rate</div>
+                  <div class="kpi-val">${Math.round((data.repeat_rate || 0) * 100)}%</div>
+                  <div class="kpi-delta" style="color:var(--muted)">${escapeHtml(data.unique_customers)} unique</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Redemptions by weekday (slowest highlighted in amber)</div>
+              ${renderWeekdaySvg(data.by_weekday, data.slowest?.day)}
+            </div>
+          `;
+        }
+
+        if (type === "segment") {
+          const interests = (data.top_interests || []).map((i) => `<span class="chip">${escapeHtml(i.interest)} (${escapeHtml(i.count)})</span>`).join("");
+          return `
+            <div class="data-card">
+              <div class="card-header">
+                <h3 class="card-title">Target Audience</h3>
+                <span class="badge badge-teal">${escapeHtml(String(data.goal || "").replace(/_/g, " "))}</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;">
+                <span class="big-stat">${escapeHtml(data.size)}</span>
+                <span style="font-size:12px;color:var(--muted);">members · usual window: <strong>${escapeHtml(data.usual_visit_window?.day)} ${escapeHtml(data.usual_visit_window?.hour)}:00</strong></span>
+              </div>
+              <div style="font-size:12.5px;color:var(--muted);">${escapeHtml(data.definition)}</div>
+              ${renderTierBar(data.tier_breakdown)}
+              <div class="chip-row">${interests}</div>
+            </div>
+          `;
+        }
+
+        if (type === "segments") {
+          const segs = data.segments || {};
+          const tiles = Object.entries(segs).map(([name, info]) => {
+            const interests = (info.top_interests || []).map((i) => `<span class="chip">${escapeHtml(i.interest)}</span>`).join("");
+            return `
+              <div class="partner-tile">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="text-transform:capitalize;font-size:13px;">${escapeHtml(name.replace(/_/g, " "))}</strong>
+                  <span class="big-stat" style="font-size:20px;">${escapeHtml(info.count)}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Avg bill: ${formatPkr(info.avg_bill_pkr)}</div>
+                ${renderTierBar(info.tier_breakdown)}
+                <div class="chip-row">${interests}</div>
+              </div>
+            `;
+          }).join("");
+          return `
+            <div class="data-card">
+              <div class="card-header">
+                <h3 class="card-title">Customer Segments</h3>
+              </div>
+              <div class="segments-grid">${tiles}</div>
+            </div>
+          `;
+        }
+
+        if (type === "compare") {
+          const me = data.merchant || {};
+          const avg = data.city_category_avg || {};
+          return `
+            <div class="data-card">
+              <div class="card-header">
+                <h3 class="card-title">Area Comparison (${escapeHtml(data.city)} · ${escapeHtml(data.category)})</h3>
+                <span class="badge badge-teal">Rank ${escapeHtml(data.rank)}</span>
+              </div>
+              <table class="forecast-table">
+                <thead>
+                  <tr><th>Metric (30d)</th><th>You</th><th>City Category Avg</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Redemptions</td><td><strong>${escapeHtml(me.redemptions_30d)}</strong></td><td>${escapeHtml(avg.redemptions_30d)}</td></tr>
+                  <tr><td>Avg Bill</td><td><strong>${formatPkr(me.avg_bill_pkr)}</strong></td><td>${formatPkr(avg.avg_bill_pkr)}</td></tr>
+                  <tr><td>Repeat Rate</td><td><strong>${Math.round((me.repeat_rate || 0) * 100)}%</strong></td><td>${Math.round((avg.repeat_rate || 0) * 100)}%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        if (type === "partners") {
+          const tiles = (data.partners || []).map((p) => `
+            <div class="partner-tile">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <strong style="font-size:13.5px;">${escapeHtml(p.name)}</strong>
+                  <div style="font-size:11.5px;color:var(--muted);text-transform:capitalize;">${escapeHtml(p.category)} · ${escapeHtml(p.area)} · ${escapeHtml(p.distance_km)} km</div>
+                </div>
+                <span class="badge badge-teal">${escapeHtml(p.score)}</span>
+              </div>
+              <div style="display:flex;gap:12px;font-size:12px;margin-top:8px;">
+                <span>Shared: <strong>${escapeHtml(p.shared_customers)}</strong></span>
+                <span>Untapped: <strong>${escapeHtml(p.untapped_audience)}</strong></span>
+              </div>
+              <div class="partner-idea">${escapeHtml(p.joint_offer_idea)}</div>
+            </div>
+          `).join("");
+          return `
+            <div class="data-card">
+              <div class="card-header">
+                <h3 class="card-title">Top Partner Matches</h3>
+                <span class="badge badge-gray">Cross-category</span>
+              </div>
+              <div class="partner-grid">${tiles}</div>
+            </div>
+          `;
+        }
+
+        if (type === "forecast") {
+          const assumptions = (data.assumptions || []).map((a) => `<li>${escapeHtml(a)}</li>`).join("");
+          return `
+            <div class="data-card">
+              <div class="card-header">
+                <h3 class="card-title">Campaign Forecast (${formatOfferBadge({ type: data.offer_type, value: data.value })})</h3>
+                <span class="badge badge-gray">Rate: ${((data.response_rate || 0) * 100).toFixed(1)}%</span>
+              </div>
+              <table class="forecast-table">
+                <thead>
+                  <tr><th>Scenario</th><th>Redemptions</th><th>Revenue</th><th>Discount Cost</th><th>Net Gain</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Low</td>
+                    <td>${escapeHtml(data.low?.redemptions)}</td>
+                    <td>${formatPkr(data.low?.revenue_pkr)}</td>
+                    <td>${formatPkr(data.low?.discount_cost_pkr)}</td>
+                    <td>${formatPkr(data.low?.net_gain_pkr)}</td>
+                  </tr>
+                  <tr class="expected-row">
+                    <td>Expected</td>
+                    <td>${escapeHtml(data.expected?.redemptions)}</td>
+                    <td>${formatPkr(data.expected?.revenue_pkr)}</td>
+                    <td>${formatPkr(data.expected?.discount_cost_pkr)}</td>
+                    <td>${formatPkr(data.expected?.net_gain_pkr)}</td>
+                  </tr>
+                  <tr>
+                    <td>High</td>
+                    <td>${escapeHtml(data.high?.redemptions)}</td>
+                    <td>${formatPkr(data.high?.revenue_pkr)}</td>
+                    <td>${formatPkr(data.high?.discount_cost_pkr)}</td>
+                    <td>${formatPkr(data.high?.net_gain_pkr)}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <details>
+                <summary>View assumptions</summary>
+                <ul>${assumptions}</ul>
+              </details>
+            </div>
+          `;
+        }
+
+        if (type === "draft") {
+          const fc = data.forecast?.expected || {};
+          return `
+            <div class="data-card" style="border-color:var(--accent);border-width:1.5px;">
+              <div class="card-header">
+                <h3 class="card-title">Draft Campaign Preview</h3>
+                <div style="display:flex;gap:6px;">
+                  <span class="badge badge-teal">${formatOfferBadge(data.offer)}</span>
+                  <span class="badge badge-amber">Draft</span>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--muted);">
+                Send at: <strong>${escapeHtml(data.send_at)}</strong> ·
+                Audience: <strong>${escapeHtml(data.segment?.size)}</strong> members ·
+                Min bill: <strong>${formatPkr(data.offer?.min_bill)}</strong>
+                ${data.partner_merchant_id ? ` · <strong>Joint Partner Campaign</strong>` : ""}
+              </div>
+              <div class="draft-phones">
+                <div class="phone-mock">
+                  <div class="phone-label"><span>English Push</span><span>${escapeHtml((data.message_en || "").length)}/160</span></div>
+                  <div class="notif-bubble">${escapeHtml(data.message_en)}</div>
+                </div>
+                <div class="phone-mock">
+                  <div class="phone-label"><span>Roman Urdu Push</span><span>${escapeHtml((data.message_roman_urdu || "").length)}/160</span></div>
+                  <div class="notif-bubble">${escapeHtml(data.message_roman_urdu)}</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--text);">
+                Expected forecast: <strong>${escapeHtml(fc.redemptions)} redemptions</strong> ·
+                Revenue <strong>${formatPkr(fc.revenue_pkr)}</strong> ·
+                Net gain <strong style="color:var(--accent-dark);">${formatPkr(fc.net_gain_pkr)}</strong>
+              </div>
+              <div class="draft-actions">
+                <button class="btn btn-primary" type="button" data-action="approve">Approve</button>
+                <button class="btn btn-outline" type="button" data-action="change">Change something</button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (type === "campaign") {
+          const badgeClass = data.status === "pending_partner" ? "badge-amber" : "badge-green";
+          return `
+            <div class="data-card campaign-confirm">
+              <div class="card-header" style="margin-bottom:4px;">
+                <h3 class="card-title">Campaign Saved (${escapeHtml(data.id)})</h3>
+                <span class="badge ${badgeClass}">${escapeHtml(String(data.status || "").replace(/_/g, " "))}</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--muted);">
+                ${formatOfferBadge(data.offer)} · Send at <strong>${escapeHtml(data.send_at)}</strong>
+                ${data.partner_name ? ` · Partner: <strong>${escapeHtml(data.partner_name)}</strong>` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        if (type === "opportunities") {
+          const rows = (data.opportunities || []).map((o) => `
+            <li style="margin:4px 0;"><strong>${escapeHtml(oppLabel(o.type))}:</strong> ${escapeHtml(o.headline)}</li>
+          `).join("");
+          return `
+            <div class="data-card">
+              <div class="card-header"><h3 class="card-title">Top Opportunities</h3></div>
+              <ul style="margin:0;padding-left:18px;font-size:12.5px;">${rows}</ul>
+            </div>
+          `;
+        }
+
+        return "";
+      }
+
+      function scrollChat() {
+        el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+      }
+
+      function appendUserMessage(text) {
+        const row = document.createElement("div");
+        row.className = "msg-row user";
+        row.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
+        el.chatScroll.appendChild(row);
+        scrollChat();
+      }
+
+      function appendAgentMessage(reply, cards = []) {
+        const row = document.createElement("div");
+        row.className = "msg-row agent";
+        const cardsHtml = cards.length
+          ? `<div class="cards-stack">${cards.map(renderCard).join("")}</div>`
+          : "";
+        row.innerHTML = `<div class="bubble">${renderMarkdown(reply)}</div>${cardsHtml}`;
+        row.querySelectorAll("[data-action='approve']").forEach((btn) => {
+          btn.addEventListener("click", () => sendMessage("approve"));
+        });
+        row.querySelectorAll("[data-action='change']").forEach((btn) => {
+          btn.addEventListener("click", () => el.chatInput.focus());
+        });
+        el.chatScroll.appendChild(row);
+        scrollChat();
+      }
+
+      function showTyping() {
+        const row = document.createElement("div");
+        row.className = "msg-row agent";
+        row.id = "typingIndicator";
+        row.innerHTML = `<div class="typing" aria-label="Rauniq is thinking"><span></span><span></span><span></span></div>`;
+        el.chatScroll.appendChild(row);
+        scrollChat();
+      }
+
+      function hideTyping() {
+        const node = document.getElementById("typingIndicator");
+        if (node) node.remove();
+      }
+
+      function setBusy(busy) {
+        state.busy = busy;
+        el.sendBtn.disabled = busy;
+        el.chatInput.disabled = busy;
+        document.querySelectorAll(".opp-strip button, .suggest-chip, .quick-btn, [data-action='approve']").forEach((b) => {
+          b.disabled = busy;
+        });
+      }
+
+      function statusBadgeClass(status) {
+        if (status === "approved") return "badge-teal";
+        if (status === "pending_partner") return "badge-amber";
+        if (status === "completed") return "badge-green";
+        if (status === "partner_declined") return "badge-red";
+        return "badge-gray";
+      }
+
+      async function loadMerchants() {
+        const res = await fetch("/api/merchants");
+        if (!res.ok) throw new Error("Could not load merchants");
+        state.merchants = await res.json();
+        el.merchantSelect.innerHTML = state.merchants
+          .map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} · ${escapeHtml(m.category)} · ${escapeHtml(m.area)}</option>`)
+          .join("");
+        if (state.merchants.length) {
+          state.merchantId = state.merchants[0].id;
+          el.merchantSelect.value = state.merchantId;
+          updateMerchantBadge();
+        }
+      }
+
+      function updateMerchantBadge() {
+        const m = state.merchants.find((x) => x.id === state.merchantId);
+        if (!m) return;
+        el.merchantBadge.innerHTML = `
+          <strong>${escapeHtml(m.name)}</strong>
+          <span>${escapeHtml(m.category)} · ${escapeHtml(m.area)}, ${escapeHtml(m.city)}</span>
+        `;
+      }
+
+      async function loadOpportunities() {
+        showError(el.oppError, "");
+        el.oppStrip.innerHTML = "";
+        try {
+          const res = await fetch(`/api/opportunities/${encodeURIComponent(state.merchantId)}`);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Failed to load opportunities");
+          el.oppStrip.innerHTML = (data.opportunities || []).map((opp) => `
+            <article class="opp-card">
+              <div class="opp-top">
+                <div class="opp-icon type-${escapeHtml(opp.type)}" aria-hidden="true">${oppIcon(opp.type)}</div>
+                <div class="opp-meta">
+                  <div class="opp-type">${escapeHtml(oppLabel(opp.type))}</div>
+                  <div class="opp-headline">${escapeHtml(opp.headline)}</div>
+                </div>
+              </div>
+              <div class="opp-footer">
+                <span class="opp-gain">Est. ${formatPkr(opp.metric?.est_net_gain_pkr ?? 0)}</span>
+                <button class="btn btn-primary btn-sm" type="button">Do this</button>
+              </div>
+            </article>
+          `).join("");
+          const buttons = el.oppStrip.querySelectorAll("button");
+          (data.opportunities || []).forEach((opp, idx) => {
+            buttons[idx]?.addEventListener("click", () => sendMessage(goalPrompt(opp)));
+          });
+        } catch (err) {
+          showError(el.oppError, err.message);
+        }
+      }
+
+      async function loadCampaigns() {
+        showError(el.campaignError, "");
+        try {
+          const res = await fetch(`/api/campaigns?merchant_id=${encodeURIComponent(state.merchantId)}`);
+          const items = await res.json();
+          if (!res.ok) throw new Error(items.detail || "Failed to load campaigns");
+          el.campaignCount.textContent = String(items.length);
+
+          const invites = items.filter(
+            (c) => c.status === "pending_partner" && c.partner_merchant_id === state.merchantId
+          );
+          const others = items.filter(
+            (c) => !(c.status === "pending_partner" && c.partner_merchant_id === state.merchantId)
+          );
+
+          el.invitesList.innerHTML = invites.map((c) => `
+            <div class="cmp-card invite" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span class="badge badge-amber">Partner Invite</span>
+                <span style="font-size:11px;color:var(--muted);">${escapeHtml(c.id)}</span>
+              </div>
+              <div class="cmp-title">Joint offer from ${escapeHtml(c.merchant_name)}</div>
+              <div class="cmp-sub">${formatOfferBadge(c.offer)} · Send ${escapeHtml(c.send_at)}</div>
+              <div class="draft-actions" style="margin-top:4px;">
+                <button class="btn btn-primary btn-sm" type="button" data-invite="${escapeHtml(c.id)}" data-accept="true">Accept</button>
+                <button class="btn btn-danger btn-sm" type="button" data-invite="${escapeHtml(c.id)}" data-accept="false">Decline</button>
+              </div>
+            </div>
+          `).join("");
+
+          el.invitesList.querySelectorAll("[data-invite]").forEach((btn) => {
+            btn.addEventListener("click", () => respondInvite(btn.dataset.invite, btn.dataset.accept === "true", btn));
+          });
+
+          if (!others.length && !invites.length) {
+            el.campaignsList.innerHTML = `<div class="empty-state">No campaigns yet. Ask Rauniq to draft one and type <strong>approve</strong> to launch.</div>`;
+            return;
+          }
+
+          el.campaignsList.innerHTML = others.map((c) => {
+            const label = String(c.status || "").replace(/_/g, " ");
+            const simBtn = c.status === "approved"
+              ? `<button class="btn btn-primary btn-sm" type="button" data-sim="${escapeHtml(c.id)}">Simulate launch</button>`
+              : "";
+            const resultsHtml = c.results ? `
+              <div class="funnel-row">
+                <span>${escapeHtml(c.results.sent)} sent</span>
+                <span>→</span>
+                <span>${escapeHtml(c.results.opened)} open</span>
+                <span>→</span>
+                <span>${escapeHtml(c.results.redeemed)} used</span>
+              </div>
+              <div class="cmp-sub">Rev: <strong>${formatPkr(c.results.revenue_pkr)}</strong> · Net: <strong style="color:var(--success);">${formatPkr(c.results.net_gain_pkr)}</strong></div>
+            ` : "";
+            return `
+              <div class="cmp-card" style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="badge ${statusBadgeClass(c.status)}">${escapeHtml(label)}</span>
+                  <span style="font-size:11px;color:var(--muted);">${escapeHtml(c.id)}</span>
+                </div>
+                <div class="cmp-title">${formatOfferBadge(c.offer)}${c.partner_name ? ` × ${escapeHtml(c.partner_name)}` : ""}</div>
+                <div class="cmp-sub">Audience: ${escapeHtml(c.segment?.size)} · Send: ${escapeHtml(c.send_at)}</div>
+                ${resultsHtml}
+                ${simBtn}
+              </div>
+            `;
+          }).join("");
+
+          el.campaignsList.querySelectorAll("[data-sim]").forEach((btn) => {
+            btn.addEventListener("click", () => simulateCampaign(btn.dataset.sim, btn));
+          });
+        } catch (err) {
+          showError(el.campaignError, err.message);
+        }
+      }
+
+      async function respondInvite(campaignId, accept, btn) {
+        btn.disabled = true;
+        showError(el.campaignError, "");
+        try {
+          const res = await fetch(`/api/campaigns/${encodeURIComponent(campaignId)}/partner-response`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ merchant_id: state.merchantId, accept }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Could not submit partner response");
+          await loadCampaigns();
+        } catch (err) {
+          showError(el.campaignError, err.message);
+          btn.disabled = false;
+        }
+      }
+
+      async function simulateCampaign(campaignId, btn) {
+        btn.disabled = true;
+        btn.textContent = "Simulating...";
+        showError(el.campaignError, "");
+        try {
+          const res = await fetch(`/api/campaigns/${encodeURIComponent(campaignId)}/simulate`, { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Simulation failed");
+          await loadCampaigns();
+        } catch (err) {
+          showError(el.campaignError, err.message);
+          btn.disabled = false;
+          btn.textContent = "Simulate launch";
+        }
+      }
+
+      function cancelInFlightChat() {
+        if (state.chatAbort) {
+          state.chatAbort.abort();
+          state.chatAbort = null;
+        }
+        hideTyping();
+        setBusy(false);
+      }
+
+      async function sendMessage(rawText) {
+        const text = (rawText ?? el.chatInput.value).trim();
+        if (!text || state.busy || !state.merchantId) return;
+
+        showError(el.chatError, "");
+        el.chatInput.value = "";
+        el.chatInput.style.height = "auto";
+        appendUserMessage(text);
+        setBusy(true);
+        showTyping();
+
+        const controller = new AbortController();
+        state.chatAbort = controller;
+        const activeSession = state.sessionId;
+        let timedOut = false;
+        const timer = window.setTimeout(() => {
+          timedOut = true;
+          controller.abort();
+        }, 30000);
+
+        try {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              session_id: activeSession,
+              merchant_id: state.merchantId,
+              message: text,
+            }),
+            signal: controller.signal,
+          });
+          const data = await res.json();
+          if (state.sessionId !== activeSession) return;
+          hideTyping();
+          if (!res.ok) throw new Error(data.detail || "Request failed");
+          appendAgentMessage(data.reply, data.cards || []);
+          if ((data.cards || []).some((c) => c.type === "campaign")) {
+            await loadCampaigns();
+          }
+        } catch (err) {
+          if (state.sessionId !== activeSession) return;
+          hideTyping();
+          if (timedOut) {
+            showError(el.chatError, "The AI service took too long to respond. Please try again.");
+          } else if (err.name !== "AbortError") {
+            showError(el.chatError, err.message || "Network error. Please try again.");
+          }
+        } finally {
+          window.clearTimeout(timer);
+          if (state.chatAbort === controller) {
+            state.chatAbort = null;
+            setBusy(false);
+            el.chatInput.focus();
+          }
+        }
+      }
+
+      function welcomeMerchant() {
+        const m = state.merchants.find((x) => x.id === state.merchantId);
+        el.chatScroll.innerHTML = "";
+        if (!m) return;
+        appendAgentMessage(
+          `Assalam-o-Alaikum! I'm **Rauniq**, your growth advisor for **${m.name}**. Pick an opportunity card above or ask me anything about your customers, slow hours, or partner offers. Next: click **Do this** on your top opportunity or ask a question.`
+        );
+      }
+
+      async function switchMerchant(merchantId) {
+        cancelInFlightChat();
+        state.merchantId = merchantId;
+        state.sessionId = newSessionId();
+        updateMerchantBadge();
+        showError(el.chatError, "");
+        welcomeMerchant();
+        await Promise.all([loadOpportunities(), loadCampaigns()]);
+      }
+
+      el.merchantSelect.addEventListener("change", (e) => switchMerchant(e.target.value));
+
+      el.sendBtn.addEventListener("click", () => sendMessage());
+
+      el.chatInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      el.chatInput.addEventListener("input", () => {
+        el.chatInput.style.height = "auto";
+        el.chatInput.style.height = Math.min(el.chatInput.scrollHeight, 120) + "px";
+      });
+
+      document.querySelectorAll("[data-prompt]").forEach((btn) => {
+        btn.addEventListener("click", () => sendMessage(btn.dataset.prompt));
+      });
+
+      el.resetBtn.addEventListener("click", async () => {
+        cancelInFlightChat();
+        el.resetBtn.disabled = true;
+        try {
+          const res = await fetch("/api/reset", { method: "POST" });
+          if (!res.ok) throw new Error("Reset failed");
+          state.sessionId = newSessionId();
+          welcomeMerchant();
+          await Promise.all([loadOpportunities(), loadCampaigns()]);
+        } catch (err) {
+          showError(el.chatError, err.message);
+        } finally {
+          el.resetBtn.disabled = false;
+        }
+      });
+
+      (async function init() {
+        try {
+          await loadMerchants();
+          welcomeMerchant();
+          await Promise.all([loadOpportunities(), loadCampaigns()]);
+        } catch (err) {
+          showError(el.chatError, err.message || "Failed to initialize app.");
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
